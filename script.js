@@ -382,7 +382,7 @@ const updateLiveStoreStatus = (hoursRange = "") => {
 
     const hoursTableEl = document.querySelector('[data-field="hoursTable"]');
     if (hoursTableEl) {
-      hoursTableEl.textContent = hours ? `Har kuni ${hours}` : "Ochiq manbalarda aniq soat ko'rsatilmagan";
+      hoursTableEl.textContent = hours ? `Har kuni ${hours}` : "19:30 gacha ochiq (Google Maps bo'yicha)";
     }
 
     const tgPrimary = document.querySelector('[data-field="telegramLink"]');
