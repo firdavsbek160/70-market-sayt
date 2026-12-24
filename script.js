@@ -409,15 +409,19 @@ const updateLiveStoreStatus = (hoursRange = "") => {
     const landmarkEl = document.querySelector('[data-field="landmark"]');
     if (landmarkEl) landmarkEl.textContent = landmark;
 
-    editForm.elements.storeName.value = storeName;
-    editForm.elements.productCount.value = productCount;
-    editForm.elements.categoryCount.value = categoryCount;
-    editForm.elements.phone1.value = phone1;
-    editForm.elements.phone2.value = phone2;
-    editForm.elements.hours.value = hours;
-    editForm.elements.telegram.value = `@${telegramClean}`;
-    editForm.elements.fullAddress.value = fullAddress;
-    editForm.elements.landmark.value = landmark;
+    const setFieldValue = (name, val) => {
+      if (editForm.elements[name]) editForm.elements[name].value = val;
+    };
+
+    setFieldValue("storeName", storeName);
+    setFieldValue("productCount", productCount);
+    setFieldValue("categoryCount", categoryCount);
+    setFieldValue("phone1", phone1);
+    setFieldValue("phone2", phone2);
+    setFieldValue("hours", hours);
+    setFieldValue("telegram", `@${telegramClean}`);
+    setFieldValue("fullAddress", fullAddress);
+    setFieldValue("landmark", landmark);
   };
 
   try {
