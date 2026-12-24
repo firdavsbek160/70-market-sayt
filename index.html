@@ -366,6 +366,14 @@
               <dd>2020-yil 12-mart (Faol holatda)</dd>
             </div>
             <div>
+              <dt>Telefon raqamlari</dt>
+              <dd class="phone-inline-list">
+                <a href="tel:+998911000005" data-field="phone1Compact">+998 91 100 00 05</a> (Shovkat)
+                <span aria-hidden="true">·</span>
+                <a href="tel:+998933200070" data-field="phone2Compact">+998 93 320 00 70</a> (Abror)
+              </dd>
+            </div>
+            <div>
               <dt>Telegram muloqot guruhi</dt>
               <dd>
                 <a href="https://t.me/abror07000" target="_blank" rel="noopener noreferrer" data-field="telegramLink">
@@ -409,8 +417,8 @@
           </details>
 
           <details name="market-faq">
-            <summary>Saytda nega telefon raqami va aniq ochilish soati ko'rsatilmagan?</summary>
-            <p>Ochiq xarita va biznes ma'lumotnomalarida bu ma'lumotlar e'lon qilinmagan. Saytning pastki qismidagi «Ma'lumotlarni tahrirlash» tugmasi orqali do'kon egasi o'z raqami va aniq ish vaqtini bir zumda qo'shishi mumkin.</p>
+            <summary>Telefon orqali kim bilan bog'lanish mumkin?</summary>
+            <p>Do'kon bo'yicha Shovkat (+998 91 100 00 05) yoki Abror (+998 93 320 00 70) raqamlariga qo'ng'iroq qilishingiz mumkin. Aniq ish soatlarini esa pastdagi «Ma'lumotlarni tahrirlash» tugmasi orqali moslab qo'yish mumkin.</p>
           </details>
 
           <details name="market-faq">
@@ -452,15 +460,27 @@
           </article>
 
           <article class="contact-card reveal-item">
-            <span class="method-label">Telefon raqami</span>
-            <p class="contact-value-row" id="phone-method-row">
-              <span class="contact-big-value muted-value" data-field="phoneEmptyText">Ochiq manbalarda ko'rsatilmagan</span>
-              <a class="contact-big-value" href="#" data-field="phoneLinkSecondary" hidden></a>
-            </p>
-            <div class="method-row">
-              <button type="button" class="btn btn-small" id="copy-phone-btn" hidden>Nusxalash</button>
-              <button type="button" class="btn btn-secondary" data-open-editor id="add-phone-btn">Raqam qo'shish</button>
-            </div>
+            <span class="method-label">Telefon raqamlari</span>
+            <ul class="phone-list">
+              <li class="phone-item">
+                <div class="phone-meta">
+                  <span class="phone-owner">Shovkat</span>
+                  <a class="contact-big-value" href="tel:+998911000005" data-field="phone1Link">+998 91 100 00 05</a>
+                </div>
+                <button type="button" class="btn btn-small copy-phone-btn" data-copy-target="phone1Link">
+                  Nusxalash <span class="visually-hidden">Shovkat raqamini</span>
+                </button>
+              </li>
+              <li class="phone-item">
+                <div class="phone-meta">
+                  <span class="phone-owner">Abror</span>
+                  <a class="contact-big-value" href="tel:+998933200070" data-field="phone2Link">+998 93 320 00 70</a>
+                </div>
+                <button type="button" class="btn btn-small copy-phone-btn" data-copy-target="phone2Link">
+                  Nusxalash <span class="visually-hidden">Abror raqamini</span>
+                </button>
+              </li>
+            </ul>
             <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
           </article>
         </div>
@@ -499,7 +519,7 @@
     </div>
 
     <p class="dialog-note">
-      Manzil va yo'nalish Google qidiruvidan olindi. Ochiq manbalarda bo'lmagan telefon, ish soatlari va aniq mahsulot/kategoriya sonini shu yerdan moslab ko'rishingiz mumkin.
+      Manzil va telefon raqamlari kiritilgan. Zarur bo'lsa nom, raqamlar, ish soati va mahsulot sonini shu yerdan tahrirlashingiz mumkin.
     </p>
 
     <form id="demo-editor-form" class="dialog-form">
@@ -520,9 +540,16 @@
         </div>
       </div>
 
-      <div class="field">
-        <label for="edit-phone">Telefon raqami (ixtiyoriy)</label>
-        <input type="tel" id="edit-phone" name="phone" placeholder="+998 90 123 45 67" value="">
+      <div class="field-row">
+        <div class="field">
+          <label for="edit-phone1">Shovkat raqami</label>
+          <input type="tel" id="edit-phone1" name="phone1" required value="+998 91 100 00 05">
+        </div>
+
+        <div class="field">
+          <label for="edit-phone2">Abror raqami</label>
+          <input type="tel" id="edit-phone2" name="phone2" required value="+998 93 320 00 70">
+        </div>
       </div>
 
       <div class="field">

@@ -240,24 +240,27 @@ const updateLiveStoreStatus = (hoursRange = "") => {
   });
 })();
 
-// 7. Telefon raqamini nusxalash
+// 7. Telefon raqamlarini nusxalash
 (() => {
-  const copyBtn = document.getElementById("copy-phone-btn");
+  const copyButtons = Array.from(document.querySelectorAll(".copy-phone-btn"));
   const feedback = document.getElementById("copy-feedback");
-  if (!copyBtn || !feedback) return;
+  if (!copyButtons.length || !feedback) return;
 
-  copyBtn.addEventListener("click", async () => {
-    const phoneEl = document.querySelector('[data-field="phoneLinkSecondary"]');
-    const phoneText = phoneEl?.textContent?.trim();
-    if (!phoneText) return;
+  for (const copyBtn of copyButtons) {
+    copyBtn.addEventListener("click", async () => {
+      const targetKey = copyBtn.dataset.copyTarget;
+      const phoneEl = targetKey ? document.querySelector(`[data-field="${targetKey}"]`) : null;
+      const phoneText = phoneEl?.textContent?.trim();
+      if (!phoneText) return;
 
-    try {
-      await navigator.clipboard.writeText(phoneText);
-      feedback.textContent = `Raqam nusxalandi: ${phoneText}`;
-    } catch {
-      feedback.textContent = `Raqam: ${phoneText}`;
-    }
-  });
+      try {
+        await navigator.clipboard.writeText(phoneText);
+        feedback.textContent = `Raqam nusxalandi: ${phoneText}`;
+      } catch {
+        feedback.textContent = `Raqam: ${phoneText}`;
+      }
+    });
+  }
 })();
 
 // 8. Mavzu almashtirgich (Tizim / Yorug' / Qorong'i)
@@ -319,22 +322,25 @@ const updateLiveStoreStatus = (hoursRange = "") => {
     storeName: "70 Market",
     productCount: "1 000+",
     categoryCount: "6+",
-    phone: "",
+    phone1: "+998 91 100 00 05",
+    phone2: "+998 93 320 00 70",
     hours: "",
     telegram: "@abror07000",
     fullAddress: "Sirdaryo viloyati, Guliston shahri, Katta qo'rg'on ko'chasi, 10-uy",
     landmark: "Guliston dehqon bozori (Yangi bozor) hududi yaqinida"
   };
 
-  const DEMO_KEY = "70m-guliston-profile";
+  const DEMO_KEY = "70m-guliston-profile-v2";
   let currentHours = "";
 
   const applyProfile = (profile) => {
     const storeName = profile.storeName || DEFAULTS.storeName;
     const productCount = (profile.productCount || DEFAULTS.productCount).trim();
     const categoryCount = (profile.categoryCount || DEFAULTS.categoryCount).trim();
-    const phone = (profile.phone || "").trim();
-    const phoneDigits = phone.replace(/[^\d+]/g, "");
+    const phone1 = (profile.phone1 || DEFAULTS.phone1).trim();
+    const phone2 = (profile.phone2 || DEFAULTS.phone2).trim();
+    const phone1Digits = phone1.replace(/[^\d+]/g, "");
+    const phone2Digits = phone2.replace(/[^\d+]/g, "");
     const hours = (profile.hours || "").trim();
     const telegramClean = (profile.telegram || DEFAULTS.telegram).replace(/^@/, "");
     const fullAddress = profile.fullAddress || DEFAULTS.fullAddress;
@@ -364,29 +370,15 @@ const updateLiveStoreStatus = (hoursRange = "") => {
       el.textContent = categoryCount;
     });
 
-    const phoneEmpty = document.querySelector('[data-field="phoneEmptyText"]');
-    const phoneSecondary = document.querySelector('[data-field="phoneLinkSecondary"]');
-    const copyBtn = document.getElementById("copy-phone-btn");
-    const addPhoneBtn = document.getElementById("add-phone-btn");
+    document.querySelectorAll('[data-field="phone1Link"], [data-field="phone1Compact"]').forEach((el) => {
+      el.textContent = phone1;
+      el.setAttribute("href", `tel:${phone1Digits}`);
+    });
 
-    if (phone) {
-      if (phoneEmpty) phoneEmpty.hidden = true;
-      if (phoneSecondary) {
-        phoneSecondary.hidden = false;
-        phoneSecondary.href = `tel:${phoneDigits}`;
-        phoneSecondary.textContent = phone;
-      }
-      if (copyBtn) copyBtn.hidden = false;
-      if (addPhoneBtn) addPhoneBtn.hidden = true;
-    } else {
-      if (phoneEmpty) phoneEmpty.hidden = false;
-      if (phoneSecondary) {
-        phoneSecondary.hidden = true;
-        phoneSecondary.textContent = "";
-      }
-      if (copyBtn) copyBtn.hidden = true;
-      if (addPhoneBtn) addPhoneBtn.hidden = false;
-    }
+    document.querySelectorAll('[data-field="phone2Link"], [data-field="phone2Compact"]').forEach((el) => {
+      el.textContent = phone2;
+      el.setAttribute("href", `tel:${phone2Digits}`);
+    });
 
     const hoursTableEl = document.querySelector('[data-field="hoursTable"]');
     if (hoursTableEl) {
@@ -420,7 +412,8 @@ const updateLiveStoreStatus = (hoursRange = "") => {
     editForm.elements.storeName.value = storeName;
     editForm.elements.productCount.value = productCount;
     editForm.elements.categoryCount.value = categoryCount;
-    editForm.elements.phone.value = phone;
+    editForm.elements.phone1.value = phone1;
+    editForm.elements.phone2.value = phone2;
     editForm.elements.hours.value = hours;
     editForm.elements.telegram.value = `@${telegramClean}`;
     editForm.elements.fullAddress.value = fullAddress;
@@ -471,7 +464,8 @@ const updateLiveStoreStatus = (hoursRange = "") => {
       storeName: String(formData.get("storeName") || "").trim() || DEFAULTS.storeName,
       productCount: String(formData.get("productCount") || "").trim() || DEFAULTS.productCount,
       categoryCount: String(formData.get("categoryCount") || "").trim() || DEFAULTS.categoryCount,
-      phone: String(formData.get("phone") || "").trim(),
+      phone1: String(formData.get("phone1") || "").trim() || DEFAULTS.phone1,
+      phone2: String(formData.get("phone2") || "").trim() || DEFAULTS.phone2,
       hours: String(formData.get("hours") || "").trim(),
       telegram: String(formData.get("telegram") || "").trim() || DEFAULTS.telegram,
       fullAddress: String(formData.get("fullAddress") || "").trim() || DEFAULTS.fullAddress,
