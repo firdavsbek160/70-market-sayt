@@ -260,165 +260,7 @@ const updateLiveStoreStatus = (hoursRange = "") => {
   });
 })();
 
-// 8. Aloqa formasi tekshiruvi (:user-invalid bilan ARIA sinxronizatsiyasi)
-(() => {
-  const form = document.getElementById("contact-form");
-  const resultBox = document.getElementById("form-result");
-  if (!form || !resultBox) return;
-
-  const supportsUserInvalid = CSS.supports("selector(:user-invalid)");
-  const dirtyState = new WeakMap();
-
-  const announcer = document.createElement("div");
-  announcer.setAttribute("aria-live", "polite");
-  announcer.classList.add("visually-hidden");
-  document.body.append(announcer);
-
-  let announceTimer;
-  let announcedField;
-
-  const linkError = (el, shown) => {
-    const errorId = el.dataset.error;
-    if (!errorId) return;
-    const ids = (el.getAttribute("aria-describedby") || "")
-      .split(/\s+/)
-      .filter((id) => id && id !== errorId);
-    if (shown) ids.push(errorId);
-    if (ids.length) el.setAttribute("aria-describedby", ids.join(" "));
-    else el.removeAttribute("aria-describedby");
-  };
-
-  const spokenText = (node) => {
-    const copy = node.cloneNode(true);
-    copy.querySelectorAll('[aria-hidden="true"]').forEach((n) => n.remove());
-    copy.querySelectorAll('[role="img"][aria-label]').forEach((n) => {
-      n.replaceWith(`${n.getAttribute("aria-label")}: `);
-    });
-    return copy.textContent.replace(/\s+/g, " ").trim();
-  };
-
-  const announceError = (el) => {
-    const error = document.getElementById(el.dataset.error);
-    if (!error) return;
-    const label = el.labels?.[0] ? `${spokenText(el.labels[0])}: ` : "";
-    clearTimeout(announceTimer);
-    announcer.textContent = "";
-    announcedField = el;
-    announceTimer = setTimeout(() => {
-      announcer.textContent = label + spokenText(error);
-    }, 500);
-  };
-
-  const syncAria = (el, shouldAnnounce = false) => {
-    if (!el.matches?.("input, select, textarea")) return;
-
-    const state = dirtyState.get(el);
-    const hasInteracted = Boolean(state?.hasBlurred) || (supportsUserInvalid && el.matches(":user-invalid"));
-    const isInvalid = hasInteracted && !el.validity.valid;
-    const isValid = hasInteracted && el.validity.valid;
-
-    el.classList.toggle("user-invalid-fallback", isInvalid);
-    el.classList.toggle("user-valid-fallback", isValid);
-
-    if (isInvalid) {
-      if (shouldAnnounce) announceError(el);
-      el.setAttribute("aria-invalid", "true");
-      linkError(el, true);
-    } else {
-      el.setAttribute("aria-invalid", "false");
-      linkError(el, false);
-      if (announcedField === el) {
-        clearTimeout(announceTimer);
-        announcer.textContent = "";
-      }
-    }
-  };
-
-  form.querySelectorAll("input, textarea").forEach((el) => {
-    el.setAttribute("aria-invalid", "false");
-  });
-
-  form.addEventListener("blur", (event) => {
-    const el = event.target;
-    if (!el.matches?.("input, textarea")) return;
-    const state = dirtyState.get(el) || { hasInteracted: false, hasBlurred: false };
-    state.hasBlurred = true;
-    dirtyState.set(el, state);
-    if (state.hasInteracted || supportsUserInvalid) {
-      syncAria(el, true);
-    }
-  }, true);
-
-  form.addEventListener("input", (event) => {
-    const el = event.target;
-    if (!el.matches?.("input, textarea")) return;
-    const state = dirtyState.get(el) || { hasInteracted: false, hasBlurred: false };
-    state.hasInteracted = true;
-    dirtyState.set(el, state);
-    syncAria(el, false);
-  });
-
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-
-    const controls = Array.from(form.querySelectorAll("input, textarea"));
-    let firstInvalid = null;
-
-    for (const control of controls) {
-      if (!control.checkValidity()) {
-        dirtyState.set(control, { hasInteracted: true, hasBlurred: true });
-        control.classList.add("user-invalid-fallback");
-        control.setAttribute("aria-invalid", "true");
-        linkError(control, true);
-        if (!firstInvalid) firstInvalid = control;
-      } else {
-        syncAria(control, false);
-      }
-    }
-
-    if (firstInvalid) {
-      firstInvalid.focus();
-      return;
-    }
-
-    const data = new FormData(form);
-    const visitorName = String(data.get("name") || "").trim();
-    const visitorPhone = String(data.get("phone") || "").trim();
-    const visitorMessage = String(data.get("message") || "").trim();
-
-    const summaryText = `Assalomu alaykum! Ismim ${visitorName} (${visitorPhone}). Savolim: ${visitorMessage}`;
-    const tgHref = document.querySelector('[data-field="telegramLink"]')?.getAttribute("href") || "https://t.me/abror07000";
-    const tgUser = tgHref.replace("https://t.me/", "");
-    const telegramDeepLink = `https://t.me/${encodeURIComponent(tgUser)}?text=${encodeURIComponent(summaryText)}`;
-
-    resultBox.replaceChildren();
-
-    const title = document.createElement("strong");
-    title.textContent = "Xabar matni tayyor!";
-    const text = document.createElement("p");
-    text.style.marginBlock = "0.45rem 0.65rem";
-    text.textContent = "Xabarni do'konning Telegram manziliga bir bosishda yuborishingiz mumkin:";
-
-    const link = document.createElement("a");
-    link.href = telegramDeepLink;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.className = "btn btn-small";
-    link.textContent = "Telegram orqali yuborish";
-
-    resultBox.append(title, text, link);
-    resultBox.hidden = false;
-    form.reset();
-    controls.forEach((control) => {
-      control.classList.remove("user-invalid-fallback", "user-valid-fallback");
-      control.setAttribute("aria-invalid", "false");
-      linkError(control, false);
-      dirtyState.delete(control);
-    });
-  });
-})();
-
-// 9. Mavzu almashtirgich (Tizim / Yorug' / Qorong'i)
+// 8. Mavzu almashtirgich (Tizim / Yorug' / Qorong'i)
 (() => {
   const meta = document.querySelector('meta[name="color-scheme"]');
   const buttons = Array.from(document.querySelectorAll(".theme-btn"));
@@ -465,7 +307,7 @@ const updateLiveStoreStatus = (hoursRange = "") => {
   });
 })();
 
-// 10. Guliston 70 Market ma'lumotlarini tahrirlash dialogi (Modal + light-dismiss fallback)
+// 9. Guliston 70 Market ma'lumotlarini tahrirlash dialogi (Modal + light-dismiss fallback)
 (() => {
   const dialog = document.getElementById("demo-editor-dialog");
   const openTriggers = Array.from(document.querySelectorAll("[data-open-editor]"));
@@ -559,18 +401,18 @@ const updateLiveStoreStatus = (hoursRange = "") => {
 
     const tgSecondary = document.querySelector('[data-field="telegramLinkSecondary"]');
     if (tgSecondary) {
-      tgSecondary.textContent = `@${telegramClean} (Telegram'da ochish)`;
+      tgSecondary.textContent = `@${telegramClean}`;
       tgSecondary.setAttribute("href", `https://t.me/${telegramClean}`);
+    }
+
+    const tgCta = document.querySelector('[data-field="telegramCtaLink"]');
+    if (tgCta) {
+      tgCta.setAttribute("href", `https://t.me/${telegramClean}`);
     }
 
     document.querySelectorAll('[data-field="fullAddress"]').forEach((el) => {
       el.textContent = fullAddress;
     });
-
-    const secondaryAddrEl = document.querySelector('[data-field="fullAddressSecondary"]');
-    if (secondaryAddrEl) {
-      secondaryAddrEl.textContent = `${fullAddress} (${landmark})`;
-    }
 
     const landmarkEl = document.querySelector('[data-field="landmark"]');
     if (landmarkEl) landmarkEl.textContent = landmark;

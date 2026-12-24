@@ -415,113 +415,54 @@
 
           <details name="market-faq">
             <summary>Telegram orqali qanday bog'lanish mumkin?</summary>
-            <p>Ochiq kataloglarda ko'rsatilgan «70 Market Guliston» Telegram muloqoti (@abror07000) orqali yoki quyidagi forma yordamida xabar tayyorlab yuborishingiz mumkin.</p>
+            <p>Ochiq kataloglarda ko'rsatilgan «70 Market Guliston» Telegram manzili (@abror07000) yoki telefon raqami orqali bog'lanishingiz mumkin.</p>
           </details>
         </div>
       </div>
     </section>
 
     <section class="section section-alt" id="aloqa">
-      <div class="container contact-grid">
-        <div class="contact-card reveal-item">
+      <div class="container">
+        <div class="section-head reveal-item">
           <p class="eyebrow">To'g'ridan-to'g'ri aloqa</p>
           <h2>Biz bilan bog'laning</h2>
-          <p class="contact-desc">
-            Mahsulot bor-yo'qligi yoki ulgurji xarid shartlari bo'yicha savolingiz bo'lsa, Telegram orqali yozishingiz yoki manzilga tashrif buyurishingiz mumkin.
-          </p>
-
-          <ul class="contact-methods">
-            <li>
-              <span class="method-label">Telefon raqami</span>
-              <div class="method-row" id="phone-method-row">
-                <span class="method-value muted-value" data-field="phoneEmptyText">Ochiq manbalarda ko'rsatilmagan</span>
-                <a class="method-value" href="#" data-field="phoneLinkSecondary" hidden></a>
-                <button type="button" class="btn btn-small" id="copy-phone-btn" hidden>Nusxalash</button>
-                <button type="button" class="btn btn-small" data-open-editor id="add-phone-btn">Raqam qo'shish</button>
-              </div>
-              <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
-            </li>
-            <li>
-              <span class="method-label">Manzil</span>
-              <span class="method-value" data-field="fullAddressSecondary">
-                Sirdaryo viloyati, Guliston shahri, Katta qo'rg'on ko'chasi, 10-uy (Yangi bozor yaqini)
-              </span>
-            </li>
-            <li>
-              <span class="method-label">Telegram</span>
-              <a class="method-value" href="https://t.me/abror07000" target="_blank" rel="noopener noreferrer" data-field="telegramLinkSecondary">
-                @abror07000 (Telegram'da ochish)
-              </a>
-            </li>
-          </ul>
         </div>
 
-        <div class="form-card reveal-item">
-          <h2 id="contact-form-title">Do'konga xabar qoldirish</h2>
-          <form id="contact-form" aria-labelledby="contact-form-title" novalidate>
-            <div class="field">
-              <label for="visitor-name">Ismingiz <span aria-hidden="true">*</span></label>
-              <span id="name-hint" class="hint">Masalan: Sardorbek</span>
-              <input
-                type="text"
-                id="visitor-name"
-                name="name"
-                autocomplete="name"
-                required
-                minlength="2"
-                aria-describedby="name-hint"
-                data-error="name-error"
-              >
-              <div id="name-error" class="error-msg">
-                <span role="img" aria-label="Xato">❌</span> Iltimos, kamida 2 ta harfdan iborat ismingizni kiriting.
-              </div>
+        <div class="contact-cards-duo">
+          <article class="contact-card reveal-item">
+            <span class="method-label">Telegram username</span>
+            <p class="contact-value-row">
+              <a
+                class="contact-big-value"
+                href="https://t.me/abror07000"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-field="telegramLinkSecondary"
+              >@abror07000</a>
+            </p>
+            <div class="method-row">
+              <a
+                class="btn btn-brand"
+                href="https://t.me/abror07000"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-field="telegramCtaLink"
+              >Telegram'da ochish</a>
             </div>
+          </article>
 
-            <div class="field">
-              <label for="visitor-phone">Telefon raqamingiz <span aria-hidden="true">*</span></label>
-              <span id="phone-hint" class="hint">Format: +998 90 123 45 67</span>
-              <input
-                type="tel"
-                id="visitor-phone"
-                name="phone"
-                autocomplete="tel"
-                inputmode="tel"
-                autocorrect="off"
-                autocapitalize="none"
-                spellcheck="false"
-                required
-                pattern="[\+\d\s\-\(\)]{9,18}"
-                aria-describedby="phone-hint"
-                data-error="phone-error"
-              >
-              <div id="phone-error" class="error-msg">
-                <span role="img" aria-label="Xato">❌</span> Raqamni to'g'ri kiriting (masalan: +998 90 123 45 67).
-              </div>
+          <article class="contact-card reveal-item">
+            <span class="method-label">Telefon raqami</span>
+            <p class="contact-value-row" id="phone-method-row">
+              <span class="contact-big-value muted-value" data-field="phoneEmptyText">Ochiq manbalarda ko'rsatilmagan</span>
+              <a class="contact-big-value" href="#" data-field="phoneLinkSecondary" hidden></a>
+            </p>
+            <div class="method-row">
+              <button type="button" class="btn btn-small" id="copy-phone-btn" hidden>Nusxalash</button>
+              <button type="button" class="btn btn-secondary" data-open-editor id="add-phone-btn">Raqam qo'shish</button>
             </div>
-
-            <div class="field">
-              <label for="visitor-message">Savol yoki xabaringiz <span aria-hidden="true">*</span></label>
-              <span id="msg-hint" class="hint">Qaysi mahsulot yoki masala bo'yicha murojaat qilayapsiz?</span>
-              <textarea
-                id="visitor-message"
-                name="message"
-                rows="4"
-                required
-                minlength="5"
-                aria-describedby="msg-hint"
-                data-error="msg-error"
-              ></textarea>
-              <div id="msg-error" class="error-msg">
-                <span role="img" aria-label="Xato">❌</span> Xabaringizni kamida 5 ta belgi bilan yozing.
-              </div>
-            </div>
-
-            <button type="submit" class="btn btn-brand btn-full" id="contact-submit-btn">
-              Xabarni tayyorlash
-            </button>
-
-            <div class="form-result" id="form-result" role="status" aria-live="polite" hidden></div>
-          </form>
+            <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
+          </article>
         </div>
       </div>
     </section>
