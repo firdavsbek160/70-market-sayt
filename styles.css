@@ -1272,17 +1272,54 @@ a {
   gap: 0.75rem;
 }
 
-.map-frame-wrap {
+.map-visual-link {
+  position: relative;
+  display: block;
   border-radius: var(--radius-md);
-  border: 1px solid var(--border-subtle);
+  border: 1.5px solid var(--border-subtle);
+  overflow: clip;
+  background: #12151a;
+  text-decoration: none;
 }
 
-.map-frame {
+.map-visual-link:hover {
+  border-color: var(--brand-yellow);
+}
+
+.map-schematic-svg {
   display: block;
   inline-size: 100%;
-  block-size: clamp(17rem, 14rem + 12vw, 24rem);
-  border: 0;
-  border-radius: var(--radius-md);
+  block-size: clamp(15rem, 12rem + 10vw, 22rem);
+}
+
+.map-overlay-pill {
+  position: absolute;
+  inset-block-end: 1rem;
+  inset-inline-start: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  background: var(--brand-yellow);
+  color: var(--brand-obsidian);
+  font-size: 0.92rem;
+  font-weight: 700;
+  box-shadow: 0 10px 24px rgb(0 0 0 / 0.35);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .map-visual-link {
+    transition: border-color 0.2s ease;
+  }
+
+  .map-overlay-pill {
+    transition: translate 0.2s ease;
+  }
+
+  .map-visual-link:hover .map-overlay-pill {
+    translate: 4px 0;
+  }
 }
 
 /* FAQ Accordion */
